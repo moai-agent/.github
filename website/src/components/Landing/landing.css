@@ -1,0 +1,495 @@
+/* Published landing page: hero, vision, and coordination diagram. */
+
+.landing {
+  --ground: #000000;
+  --panel: oklch(0.12 0.004 228.8);
+  --rule: oklch(0.275 0.011 216.9);
+  --bone: oklch(0.96 0.003 205);
+  --ash: oklch(0.72 0.016 213.5);
+  --dim: oklch(0.58 0.017 213.2);
+  --glow: 0 0 5px oklch(0.987 0.002 197.1 / 0.3);
+  --vignette: radial-gradient(ellipse at center, transparent 45%, oklch(0 0 0 / 0.65) 100%);
+  --red: oklch(0.68 0.19 28);
+  --blue: oklch(0.76 0.11 250);
+  --gutter: clamp(16px, 4vw, 48px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  min-height: 100vh;
+  color: var(--bone);
+  background: var(--ground);
+}
+
+/* The landing page scrolls the document. */
+body:has(.landing) {
+  overflow: visible;
+  height: auto;
+}
+
+html:has(.landing) {
+  height: auto;
+  scroll-behavior: smooth;
+  scrollbar-color: oklch(0.275 0.011 216.9) #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.landing) {
+    scroll-behavior: auto;
+  }
+}
+
+.landing ::selection {
+  background: oklch(0.68 0.19 28 / 0.45);
+  color: #ffffff;
+}
+
+.landing a,
+.landing button {
+  color: inherit;
+  text-decoration: none;
+}
+
+.landing :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Hero moai ── */
+
+.hero-moai {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* ── Top bar ── */
+
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px var(--gutter);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+/* Only the links take the pointer; the rest of the bar lets drags reach the moai. */
+.topbar > * {
+  pointer-events: auto;
+}
+
+.topbar-name {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.2em;
+  color: var(--ash);
+}
+
+.topbar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--rule);
+  background: rgb(0 0 0 / 0.55);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  text-shadow: var(--glow);
+  transition: border-color 200ms var(--ease-out), text-shadow 200ms var(--ease-out);
+}
+
+.topbar-link:hover {
+  border-color: var(--bone);
+  text-shadow: 0 0 8px oklch(0.987 0.002 197.1 / 0.5);
+}
+
+/* ── Hero ── */
+
+.landing main {
+  position: relative;
+  z-index: 10;
+  /* Full-bleed media and the network crack overhang the column; clip sideways. */
+  overflow-x: clip;
+}
+
+/*
+ * Dragging anywhere on the hero rotates the head (OrbitControls binds here,
+ * not to the canvas) and glitches it. pan-y hands vertical swipes back to the
+ * browser so phones can still scroll past the hero; the !important beats the
+ * inline touch-action OrbitControls sets.
+ */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 var(--gutter);
+  overflow: clip;
+  isolation: isolate;
+  background: #000;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y !important;
+}
+
+.hero:active {
+  cursor: grabbing;
+}
+
+.hero-text {
+  position: relative;
+  padding: 40px clamp(8px, 4vw, 48px);
+}
+
+/*
+ * Signal over spectacle: a local scrim dark enough that the brightest
+ * particles behind the text still clear 4.5:1 for the line.
+ */
+.hero-text::before {
+  content: "";
+  position: absolute;
+  inset: -30% -18%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.94), rgb(0 0 0 / 0.8) 50%, rgb(0 0 0 / 0.4) 80%, transparent);
+  filter: blur(8px);
+}
+
+.hero-mark {
+  margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 700;
+  font-size: clamp(4.5rem, 14vw, 6rem);
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+  text-shadow: 0 2px 32px rgb(0 0 0 / 0.9);
+}
+
+.hero-line {
+  margin: 20px 0 0;
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  color: var(--bone);
+  text-shadow: 0 1px 18px rgb(0 0 0 / 0.95);
+  text-wrap: balance;
+}
+
+/*
+ * The decrypting harness names: their own centered line, so name length never
+ * reflows the sentence. The longest run ("Antigravity + OpenCode + Claude Code",
+ * 36 mono chars at ~0.65em each) is ~23.5em; below that the type shrinks to
+ * fit rather than wrap.
+ */
+.hero-harnesses {
+  display: block;
+  margin-top: 12px;
+  white-space: nowrap;
+  font-size: min(1em, calc((100vw - 72px) / 23.5));
+}
+
+/* DecryptText, ported from or13.io with its colors mapped to this palette. */
+.decrypt-text {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.05em;
+}
+
+.decrypt-idle {
+  visibility: hidden;
+}
+
+.decrypt-scramble {
+  color: var(--dim);
+  text-shadow: 0 0 4px oklch(0.45 0.017 213.2 / 0.4);
+  transition: color 0.05s;
+}
+
+.decrypt-resolved,
+.decrypt-text {
+  color: #ffffff;
+  text-shadow:
+    0 0 4px oklch(0.987 0.002 197.1 / 0.4),
+    0 0 10px oklch(0.987 0.002 197.1 / 0.15),
+    0 1px 18px rgb(0 0 0 / 0.95);
+  transition: color 0.15s, text-shadow 0.3s;
+}
+
+.hero-cue {
+  position: absolute;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--ash);
+  transition: color 200ms var(--ease-out);
+}
+
+.hero-cue:hover {
+  color: var(--bone);
+}
+
+.hero-cue svg {
+  animation: cue 2.4s var(--ease-out) infinite;
+}
+
+@keyframes cue {
+  0%, 60%, 100% { translate: 0 0; }
+  30% { translate: 0 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cue svg {
+    animation: none;
+  }
+}
+
+/* ── Section dots (after or13.io's slide nav) ── */
+
+.dots {
+  position: fixed;
+  top: 50%;
+  right: clamp(12px, 2vw, 32px);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  translate: 0 -50%;
+}
+
+.dot {
+  position: relative;
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ash);
+  opacity: 0.4;
+  transition: opacity 200ms var(--ease-out), scale 200ms var(--ease-out);
+}
+
+.dot:hover {
+  opacity: 0.8;
+}
+
+.dot.is-active {
+  opacity: 1;
+  scale: 1.3;
+  background: var(--bone);
+  box-shadow: 0 0 6px 2px oklch(0.76 0.11 250 / 0.7);
+}
+
+.dot-label {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  translate: 0 -50%;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--ash);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+  pointer-events: none;
+}
+
+.dot:hover .dot-label,
+.dot:focus-visible .dot-label {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .dots {
+    display: none;
+  }
+}
+
+/* ── Footer ── */
+
+.footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  padding: 24px var(--gutter) max(24px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule);
+  gap: 16px;
+  background: var(--ground);
+  font-size: 0.8125rem;
+  color: var(--dim);
+}
+
+.footer a:hover {
+  color: var(--bone);
+}
+
+.hero-status {
+  margin-top: 24px;
+  color: var(--ash);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+}
+
+/* A spacious, left-aligned overview beneath the landing hero. */
+.vision {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100svh;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(96px, 16vh, 180px) var(--gutter);
+  scroll-margin-top: 24px;
+  text-align: left;
+}
+
+.vision-eyebrow {
+  margin: 0 0 clamp(24px, 4vw, 40px);
+  color: var(--ash);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-wrap: wrap;
+}
+
+.vision-statement {
+  width: 100%;
+  color: var(--ash);
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.7;
+  text-wrap: wrap;
+}
+
+.vision-statement p {
+  max-width: none;
+  margin: 0;
+}
+
+.vision-subheading {
+  max-width: none;
+  margin: 0 0 clamp(24px, 4vw, 40px);
+  color: var(--bone);
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: wrap;
+}
+
+.vision-values {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px);
+  margin: clamp(48px, 6vw, 80px) 0;
+  padding: 0;
+  width: 100%;
+}
+
+.vision-values li {
+  padding: 0;
+  text-wrap: wrap;
+}
+
+.vision-values h4 {
+  margin: 0 0 12px;
+  color: var(--bone);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.35;
+  text-wrap: balance;
+  font-weight: 600;
+}
+
+.vision-statement .vision-closing {
+  max-width: none;
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(40px, 6vw, 64px);
+}
+
+@media (max-width: 900px) {
+  .vision-values {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: none;
+  }
+}
+
+/* A living protocol graph. Labels are HTML; edges and particles are canvas. */
+.coordination { padding: 80px var(--gutter) 104px; scroll-margin-top: 32px; }
+.coordination-heading h2 { margin: 0 0 20px; font: 700 clamp(1.75rem, 3vw, 3rem)/1.2 var(--font-mono), monospace; text-wrap: balance; }
+.coordination-figure { margin: 36px 0 0; }
+.protocol-network { position: relative; width: 100%; height: clamp(820px, 85vh, 1000px); min-height: 820px; isolation: isolate; }
+.protocol-network canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.network-label { position: absolute; transform: translateX(-50%); margin-top: 24px; width: 220px; text-align: center; pointer-events: none; }
+.network-label h3 { margin: 0 0 6px; font: 700 1rem/1.4 var(--font-mono), monospace; color: var(--bone); }
+.network-label p { margin: 5px 0; color: var(--ash); font: 400 .875rem/1.5 var(--font-mono), monospace; }
+.network-label h3, .network-label p, .network-label > span { text-shadow: 0 1px 3px #000, 0 0 8px #000, 0 0 16px #000; }
+.network-detail { display: block; color: var(--ash); font: 400 .75rem/1.5 var(--font-mono), monospace; }
+.network-label.node-server { margin-top: 36px; width: 280px; }
+.node-server h3 { font-size: 1.375rem; color: var(--blue); }
+.node-task { width: 190px; margin-top: 18px; }
+.node-task h3 { font-size: .875rem; }
+.network-label .network-repo-path,
+.network-label .network-worktree { font-size: .75rem; overflow-wrap: anywhere; }
+.coordination figcaption { color: var(--ash); max-width: 110ch; font-size: .875rem; line-height: 1.7; margin-top: 16px; }
+@media (min-width: 761px) and (max-width: 1050px) {
+  .network-label { width: 170px; }
+  .network-label p { font-size: .8125rem; }
+  .node-task { width: 148px; }
+}
+@media (max-width: 760px) {
+  .coordination { padding-top: 64px; padding-bottom: 80px; }
+  .protocol-network { height: auto; aspect-ratio: 480 / 1960; min-height: 1800px; }
+  .network-label { width: 160px; }
+  .network-label.node-server { width: 140px; }
+  .network-label h3 { font-size: .875rem; }
+  .network-label p { font-size: .8125rem; }
+  .node-server h3 { font-size: .875rem; }
+  .node-task { width: 150px; }
+}
+
+.network-label .network-harness { min-height: 1.5em; margin-bottom: 0; }
+.network-label .network-model { margin-top: 2px; color: var(--bone); }
+
+.network-label.node-core,
+.network-label.node-app,
+.network-label.node-plugins { margin-top: 30px; width: 160px; }
+@media (max-width: 760px) {
+  .network-label { width: 148px; }
+  .network-label.node-core,
+  .network-label.node-app,
+  .network-label.node-plugins { width: 140px; }
+}
+
+.network-label .network-role {
+  margin-top: 6px;
+  min-height: 3em;
+  color: var(--ash);
+  font-size: .75rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.network-label.node-plugin { width: 170px; margin-top: 28px; }
+.network-label.node-plugin p { font-size: .75rem; }
+@media (max-width: 760px) { .network-label.node-plugin { width: 140px; } }
