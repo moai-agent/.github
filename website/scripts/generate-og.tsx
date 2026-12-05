@@ -12,7 +12,7 @@
  *
  * Uses the bundled default font rather than Atkinson, so this needs no network.
  */
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { ImageResponse } from "next/og";
 
 const WIDTH = 1200;
@@ -111,5 +111,6 @@ const image = new ImageResponse(
 );
 
 const buffer = Buffer.from(await image.arrayBuffer());
+await mkdir("public", { recursive: true });
 await writeFile("public/og.png", buffer);
 console.log(`wrote public/og.png (${WIDTH}x${HEIGHT}, ${buffer.length} bytes)`);
