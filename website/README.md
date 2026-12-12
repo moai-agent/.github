@@ -2,6 +2,9 @@
 
 Source for the published static website.
 
+The site presents Ahu as a personal learning project in closed beta. See
+[product guidance](PRODUCT.md) and [website design](DESIGN.md) for the framing.
+
 ```sh
 bun install --frozen-lockfile
 bun run dev

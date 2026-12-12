@@ -30,10 +30,10 @@ export default function HeroTagline() {
   return (
     <p className="hero-line">
       <span className="sr-only">
-        A lockfile for frontier orchestration: Claude Code, Codex, Antigravity, and OpenCode.
+        A personal project for building software with AI agents. Claude Code, Codex, Antigravity, and OpenCode.
       </span>
       <span aria-hidden="true">
-        A lockfile for frontier orchestration.
+        A personal project for building software with AI agents.
         {/* A new key remounts DecryptText, which decrypts once per mount. */}
         <DecryptText key={names} text={names} decryptSpeed={DECRYPT_MS} className="hero-harnesses" />
       </span>

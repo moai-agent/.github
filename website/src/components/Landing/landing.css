@@ -426,6 +426,12 @@ html:has(.landing) {
   padding-top: clamp(40px, 6vw, 64px);
 }
 
+.vision-contact {
+  color: var(--bone);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 @media (max-width: 900px) {
   .vision-values {
     grid-template-columns: 1fr;

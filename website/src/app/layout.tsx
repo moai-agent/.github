@@ -20,7 +20,7 @@ const sans = Lexend({
 const SITE_URL = "https://moai-agent.com";
 const TITLE = "moai-agent / ahu";
 const DESCRIPTION =
-  "Ahu is in closed beta. Public access is coming soon. Explore the vision and design principles behind ahu.";
+  "Ahu is a personal project for learning how open standards and AI agents fit into building software. Closed beta.";
 
 // Generated into public/ by scripts/generate-og.tsx during `bun run build`.
 const OG_IMAGE = {

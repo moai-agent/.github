@@ -43,7 +43,7 @@ export default function Home() {
               ahu
             </h1>
             <HeroTagline />
-            <p className="hero-status">Closed beta · Coming soon</p>
+            <p className="hero-status">Closed beta</p>
           </div>
           <a href="#vision" className="hero-cue">
             Vision
@@ -52,42 +52,34 @@ export default function Home() {
         </section>
 
         <section className="vision" id="vision" aria-labelledby="vision-heading">
-          <h2 id="vision-heading" className="vision-eyebrow">Stop rebuilding your AI stack every week.</h2>
+          <h2 id="vision-heading" className="vision-eyebrow">Why I’m building Ahu</h2>
           <div className="vision-statement">
             <h3 className="vision-subheading">
-              Stay fast, portable, and provider-independent as frontier capabilities accelerate.
+              I learn by building.
             </h3>
             <p>
-              Frontier labs ship fast, breaking bloated abstractions, leaky agent
-              wrappers, and fragile tool-use hacks. Ahu gives you a clean, modular
-              foundation to harness new capabilities the day they drop.
+              I’m building Ahu for myself. I want room to try things, break them,
+              and learn from the repairs while everyone else can get on with their work.
             </p>
             <ul className="vision-values">
               <li>
-                <h4>Build career leverage</h4>
-                <p>Develop portable workflows
-                and domain judgment that appreciate with every model drop instead
-                of throwaway integration work.</p>
+                <h4>Build with open standards</h4>
+                <p>I want to see where shared protocols help different tools work together.</p>
               </li>
               <li>
-                <h4>Understand every layer</h4>
-                <p>Build with modular plugins,
-                explicit boundaries, and reproducible context grounded in open
-                standards for seamless interoperability.</p>
+                <h4>Work with AI agents</h4>
+                <p>I want to learn which parts of building software I can hand to agents and what needs my judgment.</p>
               </li>
               <li>
-                <h4>Use native strengths</h4>
-                <p>Put trillion-dollar R&amp;D
-                battles to work—tap directly into each lab’s flagship tool-use,
-                context, and extension points instead of watering them down with
-                generic wrappers.</p>
+                <h4>Review what changed</h4>
+                <p>I run tasks in separate Git worktrees so I can review each change before bringing it into my own work.</p>
               </li>
             </ul>
             <p className="vision-closing">
-              Like lockfiles, semantic versioning, and declarative infrastructure,
-              Ahu replaces prompt-and-pray guesswork and silent context drift with
-              explicit contracts, centralized observability, and continuous
-              self-improvement.
+              If I open Ahu up, what would you try?{" "}
+              <a className="vision-contact" href="https://or13.io/#contact">
+                Send me a question or share an idea.
+              </a>
             </p>
           </div>
         </section>
