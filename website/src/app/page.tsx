@@ -43,10 +43,10 @@ export default function Home() {
               ahu
             </h1>
             <HeroTagline />
-            <p className="hero-status">Closed beta</p>
+            <p className="hero-status">Personal research project</p>
           </div>
           <a href="#vision" className="hero-cue">
-            Vision
+            Explore the idea
             <Arrow down />
           </a>
         </section>
@@ -55,30 +55,16 @@ export default function Home() {
           <h2 id="vision-heading" className="vision-eyebrow">Why I’m building Ahu</h2>
           <div className="vision-statement">
             <h3 className="vision-subheading">
-              I learn by building.
+              I’m building Ahu to stay sharp as software engineering evolves.
             </h3>
             <p>
-              I’m building Ahu for myself. I want room to try things, break them,
-              and learn from the repairs while everyone else can get on with their work.
+              It’s where I experiment with workflow design, delegation, and isolation
+              across frontier AI harnesses, using emerging internet and identity standards.
             </p>
-            <ul className="vision-values">
-              <li>
-                <h4>Build with open standards</h4>
-                <p>I want to see where shared protocols help different tools work together.</p>
-              </li>
-              <li>
-                <h4>Work with AI agents</h4>
-                <p>I want to learn which parts of building software I can hand to agents and what needs my judgment.</p>
-              </li>
-              <li>
-                <h4>Review what changed</h4>
-                <p>I run tasks in separate Git worktrees so I can review each change before bringing it into my own work.</p>
-              </li>
-            </ul>
             <p className="vision-closing">
-              If I open Ahu up, what would you try?{" "}
-              <a className="vision-contact" href="https://or13.io/#contact">
-                Send me a question or share an idea.
+              <a href="#how-it-works">
+                How Ahu works
+                <Arrow down />
               </a>
             </p>
           </div>

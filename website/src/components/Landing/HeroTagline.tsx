@@ -2,40 +2,47 @@
 
 import { useEffect, useState } from "react";
 import DecryptText from "./DecryptText";
+import { agentUris } from "./agentUris";
 
-/** The harnesses ahu launches, by product name. Antigravity, not the model behind it. */
-const HARNESSES = ["Claude Code", "Codex", "Antigravity", "OpenCode"];
+const AGENT_URIS = Object.values(agentUris);
 
-const HOLD_MS = 5200;
-/** Milliseconds per decrypt step; or13.io's default of 40 reads too fast for a rotating line. */
-const DECRYPT_MS = 75;
+// Proposed Maya resources.
+const MAYA_URIS = [
+  "wimse://ahu/maya/goals/search-latency",
+  "wimse://ahu/maya/plans/search-latency/v2",
+  "wimse://ahu/maya/tasks/test-cold-cache",
+];
 
-/**
- * The hero line: a fixed sentence over a mono line that decrypts through runs
- * of three harnesses. The names sit on their own centered line so names of
- * different lengths never reflow the sentence. Screen readers get the whole sentence
- * once; reduced motion keeps the first three.
- */
+const HERO_URIS = [...AGENT_URIS, ...MAYA_URIS];
+
 export default function HeroTagline() {
-  const [start, setStart] = useState(0);
+  const [step, setStep] = useState(0);
+  const group = step % 2 === 0 ? AGENT_URIS : MAYA_URIS;
+  const uri = group[Math.floor(step / 2) % group.length];
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const tick = window.setInterval(() => setStart((s) => (s + 1) % HARNESSES.length), HOLD_MS);
-    return () => window.clearInterval(tick);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+    function sync() {
+      window.clearInterval(timer);
+      if (!motion.matches) {
+        timer = window.setInterval(() => setStep(i => i + 1), 5200);
+      }
+    }
+    sync();
+    motion.addEventListener("change", sync);
+    return () => {
+      window.clearInterval(timer);
+      motion.removeEventListener("change", sync);
+    };
   }, []);
-
-  const names = [0, 1, 2].map((i) => HARNESSES[(start + i) % HARNESSES.length]).join(" + ");
 
   return (
     <p className="hero-line">
-      <span className="sr-only">
-        A personal project for building software with AI agents. Claude Code, Codex, Antigravity, and OpenCode.
-      </span>
+      Agent logistics across frontier models and harnesses.
+      <span className="sr-only"> {HERO_URIS.join(", ")}</span>
       <span aria-hidden="true">
-        A personal project for building software with AI agents.
-        {/* A new key remounts DecryptText, which decrypts once per mount. */}
-        <DecryptText key={names} text={names} decryptSpeed={DECRYPT_MS} className="hero-harnesses" />
+        <DecryptText key={uri} text={uri} decryptSpeed={75} className="hero-uri" />
       </span>
     </p>
   );
