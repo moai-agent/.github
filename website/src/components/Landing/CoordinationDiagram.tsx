@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import DecryptText from "./DecryptText";
-import Operations from "./Operations";
 import TeamGraph from "./TeamGraph";
 
 const HARNESSES = [
@@ -40,7 +39,7 @@ const FRONTIER_EXAMPLES = HARNESS_EXAMPLES.flatMap((round) => round.map((example
 })));
 
 function Layer({ name, children }: {
-  name: "Direction" | "Logistics" | "Operations";
+  name: "Direction" | "Logistics";
   children: React.ReactNode;
 }) {
   const id = name.toLowerCase();
@@ -49,27 +48,6 @@ function Layer({ name, children }: {
       <h3 className="layer-title" id={id} tabIndex={-1}>{name}</h3>
       {children}
     </section>
-  );
-}
-
-
-function MayaPlan({ playing }: { playing: boolean }) {
-  return (
-    <>
-      <Layer name="Logistics">
-        <Node className="maya-node"><span className="node-symbol maya-symbol">✦</span><div><h3>Maya</h3><p>Tracks plans, tasks, and who owns them</p></div></Node>
-        <TeamGraph />
-      </Layer>
-      <Layer name="Operations">
-        <Operations playing={playing} />
-        <a className="return-direction" href="#direction">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-            <path d="M10 18V2m-7 7 7-7 7 7" />
-          </svg>
-          Back to Direction
-        </a>
-      </Layer>
-    </>
   );
 }
 
@@ -140,8 +118,17 @@ export default function CoordinationDiagram() {
           <Node className="service-node mcp-node"><span className="node-symbol">⬡</span><div><h3>ahu mcp server</h3><p>Connects harnesses to the Maya</p></div></Node>
         </Layer>
 
-        <MayaPlan playing={playing} />
-        <figcaption className="sr-only">Explore four simulated workflows. Inspect an agent or the Maya for details. The architect coordinates the workers and reviews their results.</figcaption>
+        <Layer name="Logistics">
+          <Node className="maya-node"><span className="node-symbol maya-symbol">✦</span><div><h3>Maya</h3><p>Tracks plans, tasks, and who owns them</p></div></Node>
+          <TeamGraph />
+        <a className="return-direction" href="#direction">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <path d="M10 18V2m-7 7 7-7 7 7" />
+          </svg>
+          Back to Direction
+        </a>
+        </Layer>
+        <figcaption className="sr-only">The human sets goals through the CLI or a harness. Agents coordinate their work through the Maya as plans and tasks change.</figcaption>
       </figure>
     </section>
   );
